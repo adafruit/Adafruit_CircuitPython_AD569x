@@ -96,6 +96,8 @@ Usage Example
 
 .. code-block:: python
 
+    import math
+
     import board
     import adafruit_ad569x
 
