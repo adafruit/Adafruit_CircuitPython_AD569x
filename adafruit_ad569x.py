@@ -120,7 +120,7 @@ class Adafruit_AD569x:
     def _update_control_register(self):
         data = 0x0000
         data |= self._mode << 13
-        data |= not self._internal_reference << 12
+        data |= (not self._internal_reference) << 12
         data |= self._gain << 11
         self._send_command(_WRITE_CONTROL, data)
 
