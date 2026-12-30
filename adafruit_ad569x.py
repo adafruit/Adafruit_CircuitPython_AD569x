@@ -181,12 +181,14 @@ class Adafruit_AD569x:
 
         This property writes a 16-bit value to the input register and then updates
         the DAC register of the AD569x chip in a single operation.
+        Reading it returns the last value written (0 after a reset).
         """
-        return self.value
+        return self._value
 
     @value.setter
     def value(self, val: int) -> None:
         self._send_command(_WRITE_DAC_AND_INPUT, val)
+        self._value = val
 
     def reset(self):
         """
@@ -199,5 +201,7 @@ class Adafruit_AD569x:
         except OSError:
             pass
             # print(f"Reset may have triggered a NAK, continuing..")
+        # a software reset sets the input and DAC registers to zero scale
+        self._value = 0
         # stabilize after reset
         time.sleep(0.01)
